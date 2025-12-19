@@ -9,10 +9,15 @@ import unicodedata
 st.set_page_config(page_title="Triple-A Call-up & Trade Board", layout="wide")
 
 # ---------- Data loading ----------
+from pathlib import Path
+
 @st.cache_data
 def load_data():
-    batters = pd.read_csv("data/batters_board.csv")
-    pitchers = pd.read_csv("data/pitchers_board.csv")
+    BASE_DIR = Path(__file__).parent
+    data_dir = BASE_DIR / "data"
+
+    batters = pd.read_csv(data_dir / "batters_board.csv")
+    pitchers = pd.read_csv(data_dir / "pitchers_board.csv")
     return batters, pitchers
 
 def ensure_cols(df: pd.DataFrame, kind: str) -> pd.DataFrame:
@@ -325,3 +330,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
