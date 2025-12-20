@@ -11,7 +11,7 @@ st.set_page_config(page_title="Triple-A Call-up & Trade Board", layout="wide")
 # ---------- Data loading ----------
 from pathlib import Path
 
-@st.cache_data
+@st.cache_data(show_spinner="Loading player data...")
 def load_data():
     BASE_DIR = Path(__file__).parent
     data_dir = BASE_DIR / "data"
@@ -345,6 +345,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
