@@ -230,12 +230,13 @@ def player_card(row: pd.Series, kind: str):
     player_name = row.get("Name", "")
     q = player_name.replace(" ", "+")
 
-    milb_url = f"https://www.milb.com/search?q={q}"
+    milb_url = f"https://www.google.com/search?q=site:milb.com+{q}"
     mlb_url = f"https://www.mlb.com/search?q={q}"
 
     b1, b2 = st.columns(2)
-    b1.link_button("🔗 Search on MiLB", milb_url)
+    b1.link_button("🔗 Search on MiLB (Google)", milb_url)
     b2.link_button("🔗 Search on MLB", mlb_url)
+
 
     # ===== Debug / full row (optional, but keep) =====
     st.caption("Full row")
@@ -345,6 +346,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
