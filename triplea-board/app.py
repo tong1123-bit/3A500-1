@@ -198,10 +198,23 @@ def quadrant_overview(d: pd.DataFrame, title: str):
 
 def player_card(row: pd.Series, kind: str):
     st.subheader(f"🧾 {row.get('Name', '(unknown)')}")
+
     c1, c2, c3 = st.columns(3)
-    c1.metric("Level", f"{row.get('Level', np.nan):.2f}" if pd.notna(row.get("Level")) else "NA")
-    c2.metric("Risk", f"{row.get('Risk', np.nan):.2f}" if pd.notna(row.get("Risk")) else "NA")
-    c3.metric("FinalCallUpScore", f"{row.get('FinalCallUpScore', np.nan):.2f}" if pd.notna(row.get("FinalCallUpScore")) else "NA")
+    c1.metric(
+        "Level",
+        f"{row.get('Level', np.nan):.2f}"
+        if pd.notna(row.get("Level")) else "NA"
+    )
+    c2.metric(
+        "Risk",
+        f"{row.get('Risk', np.nan):.2f}"
+        if pd.notna(row.get("Risk")) else "NA"
+    )
+    c3.metric(
+        "FinalCallUpScore",
+        f"{row.get('FinalCallUpScore', np.nan):.2f}"
+        if pd.notna(row.get("FinalCallUpScore")) else "NA"
+    )
 
     meta = {
         "Org": row.get("Org"),
@@ -213,20 +226,24 @@ def player_card(row: pd.Series, kind: str):
     }
     st.write(meta)
 
-    # Official page buttons (auto search)
-player_name = row.get("Name", "")
-q = player_name.replace(" ", "+")
+    # ===== Official page buttons (auto search, always clickable) =====
+    player_name = row.get("Name", "")
+    q = player_name.replace(" ", "+")
 
-milb_url = f"https://www.milb.com/search?q={q}"
-mlb_url = f"https://www.mlb.com/search?q={q}"
+    milb_url = f"https://www.milb.com/search?q={q}"
+    mlb_url = f"https://www.mlb.com/search?q={q}"
 
-b1, b2 = st.columns(2)
-b1.link_button("🔗 Search on MiLB", milb_url)
-b2.link_button("🔗 Search on MLB", mlb_url)
+    b1, b2 = st.columns(2)
+    b1.link_button("🔗 Search on MiLB", milb_url)
+    b2.link_button("🔗 Search on MLB", mlb_url)
 
-
+    # ===== Debug / full row (optional, but keep) =====
     st.caption("Full row")
-    st.dataframe(pd.DataFrame(row).rename(columns={0: "value"}), use_container_width=True)
+    st.dataframe(
+        pd.DataFrame(row).rename(columns={0: "value"}),
+        use_container_width=True
+    )
+
 
 def pick_player_table(d: pd.DataFrame, kind: str):
     """
@@ -328,5 +345,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
