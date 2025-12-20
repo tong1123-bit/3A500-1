@@ -213,19 +213,17 @@ def player_card(row: pd.Series, kind: str):
     }
     st.write(meta)
 
-    # Official page buttons
-    milb_url = row.get("milb_url")
-    mlb_url = row.get("mlb_url")
-    b1, b2 = st.columns(2)
-    if isinstance(milb_url, str) and milb_url:
-        b1.link_button("Open MiLB player page", milb_url)
-    else:
-        b1.button("Open MiLB player page", disabled=True)
+    # Official page buttons (auto search)
+player_name = row.get("Name", "")
+q = player_name.replace(" ", "+")
 
-    if isinstance(mlb_url, str) and mlb_url:
-        b2.link_button("Open MLB player page", mlb_url)
-    else:
-        b2.button("Open MLB player page", disabled=True)
+milb_url = f"https://www.milb.com/search?q={q}"
+mlb_url = f"https://www.mlb.com/search?q={q}"
+
+b1, b2 = st.columns(2)
+b1.link_button("🔗 Search on MiLB", milb_url)
+b2.link_button("🔗 Search on MLB", mlb_url)
+
 
     st.caption("Full row")
     st.dataframe(pd.DataFrame(row).rename(columns={0: "value"}), use_container_width=True)
@@ -330,4 +328,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
